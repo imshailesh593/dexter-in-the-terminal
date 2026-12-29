@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick a room by its window</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<body>
+<canvas id="hotel" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<header><span class="glass pill">31 Dec – 1 Jan</span><span class="glass pill">2 guests</span></header>
+
+<section id="intro">
+  <h1>Dark windows<br>are free</h1>
+  <p>Tap one and turn on the light.</p>
+  <label class="list">Or choose from a list <select id="rooms"><option value="">Free rooms</option></select></label>
+</section>
+
+<section id="card" class="glass" aria-live="polite" hidden>
+  <button id="close" aria-label="Back to the hotel">×</button>
+  <div id="offer">
+    <div class="row"><h2 id="name"></h2><b><span id="price"></span><small> / night</small></b></div>
+    <p id="about"></p>
+    <button id="book">Book this room</button>
+  </div>
+  <div id="key" hidden>
+    <p>You’re in</p>
+    <strong id="number"></strong>
+    <p class="when">Thu 31 Dec – Fri 1 Jan · 2 guests</p>
+    <button id="open">Open the door</button>
+  </div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
