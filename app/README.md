@@ -13,6 +13,7 @@ UI ideas by Shailesh Kharat ([@dexter.in.the.terminal](https://instagram.com/dex
 | **Password lock**: a better password builds a better lock | [`lib/reels/lock`](lib/reels/lock) | |
 | **Smile rating**: 1 to 5, by pulling the mouth | [`lib/reels/smile`](lib/reels/smile) | |
 | **Shoot the sun**: dark mode with a bow and arrow | [`lib/reels/arrow`](lib/reels/arrow) | |
+| **Eclipse switch**: slide the moon over the sun for dark mode | [`lib/reels/eclipse`](lib/reels/eclipse) | |
 
 ## Run it
 
@@ -124,6 +125,21 @@ Copy one file, [`arrow_switch.dart`](lib/reels/arrow/arrow_switch.dart). No pack
     )
 
 Hold the switch, pull away from it and let go. A short pull does nothing, and a plain tap shoots by itself. Your page keeps its state: scroll position and typed text stay. `bottom` moves the switch up or down.
+
+## Eclipse switch: use it for real
+
+Copy one file, [`eclipse_switch.dart`](lib/reels/eclipse/eclipse_switch.dart). No packages needed. Give it a builder for your page:
+
+    EclipseSwitch(
+      dark: dark,
+      onChanged: (v) => setState(() => dark = v),
+      builder: (context, dark) => MyPage(dark: dark),
+    )
+
+- Use the `dark` that the builder gives you. While the moon moves, the switch shows both looks at once.
+- `onChanged` is called once, when the change is final. If the moon is let go too early, it rolls back and nothing is called.
+- A plain tap works too, and screen readers see it as a "Dark mode" switch.
+- The sun sits 124 from the bottom of the page. Change that with `bottom:`, and keep that part of your page empty.
 
 ## Licence
 

@@ -4,7 +4,7 @@ The code behind the reels by Shailesh Kharat ([@dexter.in.the.terminal](https://
 
 | Folder | What goes in it | Out now |
 | --- | --- | --- |
-| [`app`](app) | One Flutter app, one screen per UI reel | [Diya switch](app/lib/reels/diya), [Volume in mercury](app/lib/reels/mercury), [OTP ticket](app/lib/reels/ticket), [Swipe to shred](app/lib/reels/shred), [Falling basket](app/lib/reels/basket), [Slide to pay](app/lib/reels/pay), [Password lock](app/lib/reels/lock), [Smile rating](app/lib/reels/smile), [Shoot the sun](app/lib/reels/arrow) |
+| [`app`](app) | One Flutter app, one screen per UI reel | [Diya switch](app/lib/reels/diya), [Volume in mercury](app/lib/reels/mercury), [OTP ticket](app/lib/reels/ticket), [Swipe to shred](app/lib/reels/shred), [Falling basket](app/lib/reels/basket), [Slide to pay](app/lib/reels/pay), [Password lock](app/lib/reels/lock), [Smile rating](app/lib/reels/smile), [Shoot the sun](app/lib/reels/arrow), [Eclipse switch](app/lib/reels/eclipse) |
 | [`fullstack`](fullstack) | APIs, payments, queues, live updates | [One tap, the whole stack](fullstack/roundtrip) |
 | [`ai`](ai) | Agents, chatbots, document reading | Coming |
 | [`security`](security) | A weak demo, then its fix | Coming |
