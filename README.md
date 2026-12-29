@@ -5,7 +5,7 @@ The code behind the reels by Shailesh Kharat ([@dexter.in.the.terminal](https://
 | Folder | What goes in it | Out now |
 | --- | --- | --- |
 | [`app`](app) | One Flutter app, one screen per UI reel | [Diya switch](app/lib/reels/diya) |
-| [`fullstack`](fullstack) | APIs, payments, queues, live updates | Coming |
+| [`fullstack`](fullstack) | APIs, payments, queues, live updates | [One tap, the whole stack](fullstack/roundtrip) |
 | [`ai`](ai) | Agents, chatbots, document reading | Coming |
 | [`security`](security) | A weak demo, then its fix | Coming |
 

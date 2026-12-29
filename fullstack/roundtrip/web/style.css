@@ -1,0 +1,33 @@
+@font-face { font-family: Bricolage; src: url(Bricolage-ext.woff2); font-weight: 400 800; unicode-range: U+20B9 }
+@font-face { font-family: Bricolage; src: url(Bricolage.woff2); font-weight: 400 800; unicode-range: U+0-2FF, U+2000-206F }
+@font-face { font-family: Figtree; src: url(Figtree-ext.woff2); font-weight: 400 700; unicode-range: U+20B9 }
+@font-face { font-family: Figtree; src: url(Figtree.woff2); font-weight: 400 700; unicode-range: U+0-2FF, U+2000-206F }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0710 }
+#app { height: 100%; display: grid; place-items: center }
+
+/* designed at 440 x 956, scaled to fit any window */
+.world { position: relative; width: 440px; height: 956px; overflow: hidden; perspective: 1500px; touch-action: none; user-select: none; -webkit-user-select: none; font-family: Figtree, system-ui, sans-serif; background: #0c0710 }
+.world canvas.light { position: absolute; inset: 0; width: 100%; height: 100% }
+.screen { position: absolute; inset: 0; overflow: hidden; background: #f3b62f; color: #2a1307; will-change: transform; backface-visibility: hidden }
+.screen h1 { position: absolute; left: 30px; top: 84px; margin: 0; font: 800 82px/.86 Bricolage; letter-spacing: -.055em }
+.screen canvas { position: absolute; left: 28px; top: 282px; width: 384px; height: 384px }
+.screen .row { position: absolute; left: 30px; right: 30px; top: 706px; display: flex; justify-content: space-between; align-items: baseline }
+.screen .row span { font-size: 19px; font-weight: 500; max-width: 220px; line-height: 1.3 }
+.screen .row b { font: 800 54px/1 Bricolage; letter-spacing: -.04em }
+.screen button { position: absolute; left: 24px; right: 24px; bottom: 42px; height: 92px; border: 0; border-radius: 30px; background: #2a1307; color: #ffe9b8; font: 700 28px Figtree; cursor: pointer; overflow: hidden; transition: scale .16s, background .5s, color .5s }
+.screen button:active, .screen button.down { scale: .955 }
+.screen button:focus-visible { outline: 4px solid #fff; outline-offset: 4px }
+.screen button span { position: absolute; inset: 0; display: grid; place-items: center; transition: translate .55s cubic-bezier(.2, 1.1, .3, 1), opacity .3s }
+.screen button span.next { translate: 0 60px; opacity: 0 }
+.screen button span.gone { translate: 0 -60px; opacity: 0 }
+.screen button.placed { background: #fff6df; color: #2a1307 }
+.screen button.cooking { background: #1c7a4b; color: #f2ffe9 }
+.screen button.failed { background: #b3261e; color: #fff }
+.flash { position: absolute; left: 50%; top: 868px; width: 1200px; height: 1200px; margin: -600px; border-radius: 50%; background: radial-gradient(#fffbe9, #fff3c4aa 30%, #fff3c400 65%); pointer-events: none; opacity: 0 }
+
+.captions { position: absolute; left: 30px; right: 20px; bottom: 44px; height: 96px; color: #fff; pointer-events: none }
+.captions div { position: absolute; left: 0; bottom: 0; white-space: nowrap; transition: translate .45s cubic-bezier(.2, 1, .3, 1), opacity .3s }
+.captions b { display: block; font: 800 66px/1 Bricolage; letter-spacing: -.05em; color: var(--c) }
+.captions i { display: block; margin-top: 8px; font: 500 24px/1.1 Figtree; font-variant-numeric: tabular-nums }
+.captions .next { translate: 0 26px; opacity: 0 }
+.captions .gone { translate: 0 -20px; opacity: 0 }
