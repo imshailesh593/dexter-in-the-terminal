@@ -5,6 +5,7 @@ import 'reels/basket/basket_reel.dart';
 import 'reels/pay/pay_reel.dart';
 import 'reels/lock/lock_reel.dart';
 import 'reels/smile/smile_reel.dart';
+import 'reels/arrow/arrow_reel.dart';
 import 'reels/mercury/mercury_reel.dart';
 import 'reels/ticket/ticket_reel.dart';
 import 'reels/shred/shred_reel.dart';
@@ -68,5 +69,12 @@ final reels = <Reel>[
     line: 'A rating you give by pulling a face',
     colors: const [Color(0xFF5CCBFF), Color(0xFF1C7FD6)],
     build: (_) => const SmileReel(),
+  ),
+  (
+    id: 'arrow',
+    title: 'Shoot the sun',
+    line: 'Dark mode with a bow and arrow',
+    colors: const [Color(0xFF3A2A5E), Color(0xFF0D0E14)],
+    build: (_) => const ArrowReel(),
   ),
 ];

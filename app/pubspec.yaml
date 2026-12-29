@@ -52,6 +52,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+  assets:
+    - assets/silk_light.jpg
+    - assets/silk_dark.jpg
   shaders:
     - shaders/diya_flame.frag
     - shaders/mercury.frag

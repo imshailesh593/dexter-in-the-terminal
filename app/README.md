@@ -12,6 +12,7 @@ UI ideas by Shailesh Kharat ([@dexter.in.the.terminal](https://instagram.com/dex
 | **Slide to pay**: roll a coin into the slot, get a receipt | [`lib/reels/pay`](lib/reels/pay) | |
 | **Password lock**: a better password builds a better lock | [`lib/reels/lock`](lib/reels/lock) | |
 | **Smile rating**: 1 to 5, by pulling the mouth | [`lib/reels/smile`](lib/reels/smile) | |
+| **Shoot the sun**: dark mode with a bow and arrow | [`lib/reels/arrow`](lib/reels/arrow) | |
 
 ## Run it
 
@@ -111,6 +112,18 @@ Copy one file, [`smile_rating.dart`](lib/reels/smile/smile_rating.dart). No pack
     SmileRating(value: stars, onChanged: (v) => setState(() => stars = v))
 
 You get a whole number from 1 to 5. Screen readers see a slider. Set `happy: true` after sending and the face jumps for joy.
+
+## Shoot the sun: use it for real
+
+Copy one file, [`arrow_switch.dart`](lib/reels/arrow/arrow_switch.dart). No packages needed. Wrap your page in it:
+
+    ArrowSwitch(
+      dark: dark,
+      onChanged: (v) => setState(() => dark = v), // or change your app's theme here
+      child: MyPage(),
+    )
+
+Hold the switch, pull away from it and let go. A short pull does nothing, and a plain tap shoots by itself. Your page keeps its state: scroll position and typed text stay. `bottom` moves the switch up or down.
 
 ## Licence
 
