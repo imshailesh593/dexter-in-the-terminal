@@ -29,7 +29,7 @@ void main() {
     tester.view
       ..physicalSize = Size(size[0], size[1])
       ..devicePixelRatio = 2;
-    final shot = GlobalKey();
+    final shot = GlobalKey(), touch = ValueNotifier<(Offset, double)>((Offset.zero, 0));
 
     await tester.runAsync(() async {
       Future<void> font(String name, String path) async {
@@ -46,7 +46,14 @@ void main() {
           debugShowCheckedModeBanner: false,
           home: RepaintBoundary(
             key: shot,
-            child: FitScreen(child: Builder(builder: reel.build)),
+            child: Stack(
+              children: [
+                FitScreen(child: Builder(builder: reel.build)),
+                Positioned.fill(
+                  child: IgnorePointer(child: CustomPaint(painter: _Finger(touch))),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -68,8 +75,10 @@ void main() {
         await finger.up();
         finger = null;
       }
+      touch.value = (down ? at : touch.value.$1, (touch.value.$2 + (down ? .25 : -.14)).clamp(0, 1));
       if (take[i].length > 3) {
-        final field = tester.state<EditableTextState>(find.byType(EditableText));
+        final fields = tester.stateList<EditableTextState>(find.byType(EditableText));
+        final field = fields.firstWhere((f) => f.widget.focusNode.hasFocus, orElse: () => fields.first);
         field.updateEditingValue(TextEditingValue(text: take[i][3] as String));
       }
       await tester.pump(const Duration(microseconds: 16667));
@@ -89,4 +98,28 @@ void main() {
     await tester.pump(const Duration(seconds: 3)); // let the reel's own timers finish
     debugDisableShadows = true;
   });
+}
+
+/// Shows where the finger is, so people can follow what is pressed.
+class _Finger extends CustomPainter {
+  _Finger(this.touch) : super(repaint: touch);
+  final ValueNotifier<(Offset, double)> touch;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (at, on) = touch.value;
+    if (on <= 0) return;
+    final r = 30 - 6 * on;
+    canvas.drawCircle(at, r, Paint()..color = Color.fromRGBO(20, 20, 30, .26 * on));
+    canvas.drawCircle(
+      at,
+      r,
+      Paint()
+        ..color = Color.fromRGBO(255, 255, 255, .9 * on)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Finger old) => false;
 }

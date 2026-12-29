@@ -7,6 +7,11 @@ UI ideas by Shailesh Kharat ([@dexter.in.the.terminal](https://instagram.com/dex
 | **Diya switch**: dark mode you light with a match | [`lib/reels/diya`](lib/reels/diya) | [`shaders/diya_flame.frag`](shaders/diya_flame.frag) |
 | **Volume in mercury**: a glass dial that fills with liquid metal | [`lib/reels/mercury`](lib/reels/mercury) | [`shaders/mercury.frag`](shaders/mercury.frag) |
 | **OTP ticket**: a code field that punches every digit out of a ticket | [`lib/reels/ticket`](lib/reels/ticket) | |
+| **Swipe to shred**: delete a row like a sheet of paper, and undo it | [`lib/reels/shred`](lib/reels/shred) | |
+| **Falling basket**: what you add to the cart really drops in | [`lib/reels/basket`](lib/reels/basket) | |
+| **Slide to pay**: roll a coin into the slot, get a receipt | [`lib/reels/pay`](lib/reels/pay) | |
+| **Password lock**: a better password builds a better lock | [`lib/reels/lock`](lib/reels/lock) | |
+| **Smile rating**: 1 to 5, by pulling the mouth | [`lib/reels/smile`](lib/reels/smile) | |
 
 ## Run it
 
@@ -55,6 +60,57 @@ Copy one file, [`otp_ticket.dart`](lib/reels/ticket/otp_ticket.dart). No package
     )
 
 It is a real text field: the number keyboard, paste, delete and filling in the code from an SMS all work. If `onSubmit` throws, it counts as a wrong code. Set `length` for 4 digits. Colours and font are at the top of the file.
+
+## Swipe to shred: use it for real
+
+Copy one file, [`shred_to_delete.dart`](lib/reels/shred/shred_to_delete.dart). No packages needed. Use it where you would use `Dismissible`.
+
+    ShredToDelete(
+      key: ValueKey(mail.id),
+      onDeleted: () => setState(() => mails.remove(mail)),
+      child: MailRow(mail),
+    )
+
+A short pull lets go of the row again. For Undo, put the item back in your list with a new key and `restored: true`; [`shred_reel.dart`](lib/reels/shred/shred_reel.dart) shows how. `strips` sets how many pieces it is cut into.
+
+## Falling basket: use it for real
+
+Copy one file, [`falling_basket.dart`](lib/reels/basket/falling_basket.dart). No packages needed. Put `FallingBasket(key: basket)` last in a `Stack`, above your page.
+
+    final basket = GlobalKey<FallingBasketState>();
+
+    basket.currentState!.add('orange', from: pictureContext, radius: 30, child: picture);
+    basket.currentState!.remove('orange', to: pictureContext); // jumps back out
+
+`child` is any widget, so your own product photos work; round ones look best. The basket only draws. Keep the real cart, with prices and amounts, in your own state. It stops working when everything lies still, so it doesn't use battery.
+
+## Slide to pay: use it for real
+
+Copy one file, [`slide_to_pay.dart`](lib/reels/pay/slide_to_pay.dart). No packages needed.
+
+    SlideToPay(
+      label: 'Slide to pay ₹480',
+      onPay: () => bank.pay(480), // return true when the money went through
+      receipt: MyReceipt(),
+    )
+
+This is only the button. Connect `onPay` to your payment gateway, and let your server confirm the payment before you return true. If `onPay` throws, the coin comes back. Before trying again, check that the first payment did not go through after all. The words and colours are in the file.
+
+## Password lock: use it for real
+
+Copy one file, [`password_lock.dart`](lib/reels/lock/password_lock.dart). No packages needed.
+
+    PasswordLock(controller: password) // follows your own text field
+
+Call `breakOpen()` on its state when someone submits a weak password, and `isStrong(password)` to check one. The rules are at the top of the file; each one bolts on a plate. Check the password on your server too, and compare it with a list of leaked passwords: `Password@1` meets all four rules and is still a bad password.
+
+## Smile rating: use it for real
+
+Copy one file, [`smile_rating.dart`](lib/reels/smile/smile_rating.dart). No packages needed.
+
+    SmileRating(value: stars, onChanged: (v) => setState(() => stars = v))
+
+You get a whole number from 1 to 5. Screen readers see a slider. Set `happy: true` after sending and the face jumps for joy.
 
 ## Licence
 
