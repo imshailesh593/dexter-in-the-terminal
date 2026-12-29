@@ -1,6 +1,6 @@
 # UI showcase
 
-UI ideas by Shailesh Kharat and [Maveric InfoTech](https://instagram.com/mavericinfotech), built in Flutter. One app, one folder per reel.
+UI ideas by Shailesh Kharat ([@dexter.in.the.terminal](https://instagram.com/dexter.in.the.terminal)) and [Maveric InfoTech](https://instagram.com/mavericinfotech), built in Flutter. One app, one folder per reel.
 
 | Reel | Code | Extra files |
 | --- | --- | --- |
@@ -35,4 +35,4 @@ Works on Android and iPhone (iOS 16 or later). Tap a card to open a reel. Long p
 
 The fonts, Figtree and Bricolage Grotesque, have their own licence: SIL Open Font License.
 
-Want something like this in your app? DM **PROJECT** to [@mavericinfotech](https://instagram.com/mavericinfotech).
+Want something like this in your app? DM **PROJECT** to [@dexter.in.the.terminal](https://instagram.com/dexter.in.the.terminal) or [@mavericinfotech](https://instagram.com/mavericinfotech).
