@@ -39,6 +39,7 @@ const FILES = { '/': 'index.html', '/app.js': 'app.js', '/stack.js': 'stack.js',
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', svg: 'image/svg+xml' };
 
 export const server = http.createServer(async (req, res) => {
+  if (!URL.canParse(req.url, 'http://x')) return send(res, 400, { error: 'Bad address' });
   const { pathname } = new URL(req.url, 'http://x');
   try {
     if (req.method === 'POST' && pathname === '/api/orders') return await placeOrder(req, res);

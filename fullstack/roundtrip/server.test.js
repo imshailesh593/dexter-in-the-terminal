@@ -1,6 +1,7 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import http from 'node:http';
 
 process.env.DB = ':memory:';
 process.env.PORT = 0;
@@ -47,4 +48,12 @@ test('bad orders are refused', async () => {
   assert.equal((await post('null')).status, 400);
   assert.equal((await post('x'.repeat(20_000))).status, 413);
   assert.equal((await fetch(`${url}/../db.js`)).status, 404);
+});
+
+test('a broken address does not stop the server', async () => {
+  const req = http.get({ port: server.address().port, path: '//' });
+  const [res] = await once(req, 'response');
+  res.resume();
+  assert.equal(res.statusCode, 400);
+  assert.equal((await fetch(url)).status, 200);
 });

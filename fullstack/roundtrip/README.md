@@ -9,7 +9,7 @@ You need Node 22.13 or newer. There is nothing to install.
     cd fullstack/roundtrip
     node server.js
 
-Open http://localhost:3000 and tap the button. Drag sideways to turn the machine. Run the tests with `node --test`.
+Open http://localhost:3000 and tap the button. Drag sideways to turn the machine. Run the tests with `npm test`.
 
 ## What each file does
 
