@@ -54,6 +54,7 @@ flutter:
   uses-material-design: true
   shaders:
     - shaders/diya_flame.frag
+    - shaders/mercury.frag
   fonts:
     - family: Figtree
       fonts:
