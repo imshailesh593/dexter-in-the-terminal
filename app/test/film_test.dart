@@ -14,7 +14,8 @@ import 'package:ui_showcase/shared/fit_screen.dart';
 import 'package:ui_showcase/shared/status_bar.dart';
 
 /// Plays a reel frame by frame and saves every frame. Started by tool/film.sh:
-/// TAKE is a JSON list with one [x, y, pressed] per frame at 60 fps.
+/// TAKE is a JSON list with one [x, y, pressed] per frame at 60 fps. A fourth value is text to type.
+/// ONLY=60,120 saves just those frames.
 void main() {
   final env = Platform.environment;
   testWidgets('film', skip: env['TAKE'] == null, timeout: Timeout.none, (tester) async {
@@ -22,8 +23,11 @@ void main() {
     final take = (jsonDecode(File(env['TAKE']!).readAsStringSync()) as List).cast<List>();
     final reel = reels.firstWhere((r) => r.id == env['REEL']);
     filming = true;
+    final size = (env['SIZE'] ?? '880x1912').split('x').map(double.parse).toList();
+    final only = env['ONLY']?.split(',').map(int.parse).toSet();
+    debugDisableShadows = false; // tests draw hard shadows unless told otherwise
     tester.view
-      ..physicalSize = const Size(880, 1912)
+      ..physicalSize = Size(size[0], size[1])
       ..devicePixelRatio = 2;
     final shot = GlobalKey();
 
@@ -64,8 +68,12 @@ void main() {
         await finger.up();
         finger = null;
       }
+      if (take[i].length > 3) {
+        final field = tester.state<EditableTextState>(find.byType(EditableText));
+        field.updateEditingValue(TextEditingValue(text: take[i][3] as String));
+      }
       await tester.pump(const Duration(microseconds: 16667));
-      if (i < from) continue;
+      if (i < from || (only != null && !only.contains(i))) continue;
       await tester.runAsync(() async {
         final image = await (shot.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(
           pixelRatio: 2,
@@ -78,5 +86,7 @@ void main() {
       });
     }
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3)); // let the reel's own timers finish
+    debugDisableShadows = true;
   });
 }
