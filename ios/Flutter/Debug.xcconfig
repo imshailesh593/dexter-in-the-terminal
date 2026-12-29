@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+// Xcode 27 with Flutter 3.41: build the simulator app for Apple silicon only
+EXCLUDED_ARCHS[sdk=iphonesimulator*]=x86_64
