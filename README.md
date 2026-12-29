@@ -29,6 +29,10 @@ Works on Android and iPhone (iOS 16 or later). Tap a card to open a reel. Long p
 | Colours, day and night | `theme.dart` |
 | The two screens | `home_screen.dart`, `settings_screen.dart` |
 
-Fonts: Figtree and Bricolage Grotesque, SIL Open Font License.
+## Licence
+
+[MIT](LICENSE), copyright Maveric InfoTech. Use it in your own apps, paid work included. Keep the copyright notice with the code.
+
+The fonts, Figtree and Bricolage Grotesque, have their own licence: SIL Open Font License.
 
 Want something like this in your app? DM **PROJECT** to [@mavericinfotech](https://instagram.com/mavericinfotech).
