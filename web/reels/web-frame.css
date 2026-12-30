@@ -1,0 +1,12 @@
+@font-face{font-family:B;src:url(fonts/Bricolage.woff2);font-weight:400 800}@font-face{font-family:F;src:url(fonts/Figtree.woff2);font-weight:400 700}@font-face{font-family:F;src:url(fonts/Figtree-ext.woff2);font-weight:400 700;unicode-range:U+20B9}@font-face{font-family:B;src:url(fonts/Bricolage-ext.woff2);font-weight:400 800;unicode-range:U+20B9}
+*{box-sizing:border-box}html{background:#08090d}body{margin:0;width:540px;height:960px;overflow:hidden;color:#fff;font-family:F;position:relative;background:#08090d}
+.ab,.view>*,.full{position:absolute}.full{left:0;top:0;width:540px;height:960px}
+.line{position:absolute;left:14px;right:14px;top:60px;text-align:center;font:740 36px/1.06 B;letter-spacing:-.03em;margin:0}
+.win{position:absolute;left:18px;top:158px;width:504px;height:716px;border-radius:18px;overflow:hidden;background:#0a0b0e;box-shadow:0 0 0 1px #ffffff2e,0 40px 80px #000b}
+.tab{height:38px;background:#1b1c21;display:flex;align-items:center;padding:0 14px;gap:7px;position:relative;z-index:3}.tab i{width:11px;height:11px;border-radius:6px;background:#ff5f57}.tab i+i{background:#febc2e}.tab i+i+i{background:#28c840}.tab span{margin:0 auto;padding:5px 44px;border-radius:8px;background:#ffffff14;font:500 13.5px F;color:#ffffffc0;transform:translateX(-24px)}
+.view{position:absolute;overflow:hidden}.win .view{inset:38px 0 0}.view>canvas{left:0;top:0}
+.sc{position:absolute;left:88.5px;top:100px;width:440px;height:956.4px;transform:scale(.825);transform-origin:0 0;overflow:hidden;background:#05070c}.sc .view{inset:0}
+.gl{background:linear-gradient(135deg,#ffffff30,#ffffff12);backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 1.5px 1px #ffffff85,inset 0 -1px 1px #ffffff22,0 24px 50px #0008}
+.dot{position:absolute;width:62px;height:62px;margin:-31px;border-radius:50%;background:#ffffff66;box-shadow:0 0 0 2px #ffffffd0,0 6px 20px #0006;z-index:19;opacity:0}
+.cur{position:absolute;width:30px;height:34px;z-index:19;filter:drop-shadow(0 3px 5px #000a);transform-origin:4px 3px}
+.sbar{left:0;top:0;width:440px;height:60px;z-index:18;position:absolute}.sbar b{position:absolute;left:50px;top:20px;font:650 17.5px F}.sbar svg{position:absolute;right:36px;top:25px}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>A watch that comes apart</title><link rel="stylesheet" href="web-frame.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>nav{left:24px;right:26px;top:18px;display:flex;align-items:center;font:500 14.5px F;color:#ffffffb8;gap:20px}nav b{font:740 20px B;letter-spacing:.16em;color:#fff;margin-right:auto}
+.t{left:24px;bottom:26px;width:400px}.t h1{font:740 44px/1 B;letter-spacing:-.03em;margin:0 0 10px}.t p{margin:0;font:450 18px/1.4 F;color:#ffffffc8}
+.lab{font:620 18px/1.25 F;white-space:nowrap}.lab small{display:block;font:450 15.5px F;color:#ffffffa8}.view>svg.li{inset:0;width:100%;height:100%}
+.bar{right:9px;top:70px;bottom:24px;width:4px;border-radius:2px;background:#ffffff1c}.bar i{position:absolute;left:0;width:4px;height:120px;border-radius:2px;background:#e2b36a}
+.shade{inset:0;background:linear-gradient(#07080ae0,#0000 14%,#0000 58%,#07080aee 88%)}.buy{right:28px;bottom:32px;height:54px;padding:0 24px;border-radius:27px;background:#e2b36a;color:#1a1206;font:700 18px F;display:grid;place-items:center}</style>
+<script type="module">
+import { frame, run, stage, track, seg, out, cl, el, $, pose, bump } from './kit.js'; import { watch } from './watch/scene.js';
+const F = await frame('watch'), { view, W, H } = F, s = stage(view, W, H, { fov: 24, bloom: [.18, .6, .92], exposure: 1.15 }), w = watch(s.S);
+el('<div class="shade"></div>', view); el('<nav><b>HALDEN</b><span>Watches</span><span>Workshop</span><span>Buy</span></nav>', view);
+const T = ['<h1>Halden 01</h1><p>Scroll to look inside.</p>', '<h1>214 parts</h1><p>Every one finished by hand.</p>', '<h1>Halden 01</h1><p>₹1,84,000</p>'].map(h => el(`<div class="t">${h}</div>`, view)), buy = el('<div class="buy">Reserve yours</div>', view), bar = $('i', el('<div class="bar"><i></i></div>', view));
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('li'); view.append(svg);
+const L = [['crystal', 'Sapphire crystal', 'Scratch resistant', -1, 1.53], ['dial', 'Dial', 'Brushed by hand', -1, 1.5], ['movement', 'Movement', '72-hour reserve', 1, 1.46]].map(l => [...l, el(`<div class="lab">${l[1]}<small>${l[2]}</small></div>`, view)]);
+// time, open, tilt x, tilt y, roll, camera distance, look y
+const K = [[0, 0, -.42, .52, .12, 18.5, -.55], [1.5, 0, -.36, .30, .08, 18, -.55], [3.7, 1, -.95, .50, .30, 23.5, -.35], [5.9, 1, -.90, .66, .34, 23.2, -.35], [7.9, 0, -.14, -.28, 0, 17.2, -.75], [9.8, 0, -.10, -.12, 0, 16.6, -.75]];
+run(9.8, t => {
+  const [open, rx, ry, rz, d, y] = track(K, t); w.G.rotation.set(rx, ry, rz); w.G.position.x = -.45 * open; s.look([0, y, d], [0, y, 0]); w.draw({ open, time: t }); s.render();
+  pose(T[0], 1 - seg(t, 1.5, 1.9), -30 * seg(t, 1.5, 1.9)); pose(T[1], seg(t, 3.2, 3.6) * (1 - seg(t, 6.0, 6.35)), 30 * (1 - out((t - 3.2) / .6)) - 30 * seg(t, 6, 6.35)); pose(T[2], seg(t, 7.5, 7.9), 30 * (1 - out((t - 7.5) / .6))); pose(buy, seg(t, 7.8, 8.1), 0, .8 + .2 * out((t - 7.8) / .5) - .05 * bump(t, 9.1));
+  let p = ''; L.forEach(([n, , , dir, r, e], i) => { const a = 3.6 + i * .28, o = seg(t, a, a + .3) * (1 - seg(t, 5.9, 6.1)); let b = [dir * -1e4, 0]; for (let j = 0; j < 72; j++) { const q = s.project([Math.cos(j / 11.459) * r, Math.sin(j / 11.459) * r, 0], w.parts[n]); if (q[0] * dir > b[0] * dir) b = q; } const X = dir > 0 ? b[0] + 26 : b[0] - 26, k = seg(t, a, a + .3); e.style.opacity = o; e.style.top = b[1] - 13 + 'px'; if (dir > 0) { e.style.left = X + 8 + 'px'; } else { e.style.right = W - X + 8 + 'px'; e.style.textAlign = 'right'; } p += `<g opacity="${o}"><circle cx="${b[0]}" cy="${b[1]}" r="4" fill="#e2b36a"/><path d="M${b[0]} ${b[1]}H${b[0] + (X - b[0]) * k}" stroke="#e2b36a" stroke-width="1.6"/></g>`; }); svg.innerHTML = p;
+  bar.style.top = (.02 + .78 * (seg(t, 1.5, 3.7) * .5 + seg(t, 5.9, 7.9) * .5)) * 560 + 'px'; F.wall(seg(t, 6, 8)); F.mouse(t, [[0, 400, 470], [1.4, 380, 430], [7.6, 380, 440], [8.9, 400, 622], [9.8, 404, 626]], [9.1]);
+});
+</script>
